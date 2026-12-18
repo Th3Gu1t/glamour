@@ -39,3 +39,5 @@ require (
 	golang.org/x/sync v0.22.0 // indirect
 	golang.org/x/sys v0.47.0 // indirect
 )
+
+replace charm.land/lipgloss/v2 => github.com/Th3Gu1t/lipgloss/v2 v2.1.2-0.20261218140508-3f27fd8b63f4
