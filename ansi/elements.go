@@ -172,7 +172,10 @@ func (tr *ANSIRenderer) NewElement(node ast.Node, source []byte) Element {
 		n := node.(*ast.Text)
 		s := string(n.Segment.Value(source))
 
-		if n.HardLineBreak() || n.SoftLineBreak() {
+		switch {
+		case n.HardLineBreak():
+			s += hardLineBreak
+		case n.SoftLineBreak():
 			s += "\n"
 		}
 		return Element{
