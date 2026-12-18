@@ -171,3 +171,42 @@ func (n *Keyboard) Dump(source []byte, level int) {
 
 // NewKeyboard returns a new [Keyboard] node for the given keys.
 func NewKeyboard(keys ...string) *Keyboard { return &Keyboard{Keys: keys} }
+
+// Numbering is the numbering of the items of an ordered list.
+type Numbering string
+
+// The numberings of ordered lists, those of CSS's list-style-type.
+const (
+	// NumberingDecimal numbers items 1, 2, 3. It is the default.
+	NumberingDecimal Numbering = "decimal"
+	// NumberingDecimalLeadingZero numbers items 01, 02, 03.
+	NumberingDecimalLeadingZero Numbering = "decimal-leading-zero"
+	// NumberingLowerAlpha numbers items a, b, c.
+	NumberingLowerAlpha Numbering = "lower-alpha"
+	// NumberingUpperAlpha numbers items A, B, C.
+	NumberingUpperAlpha Numbering = "upper-alpha"
+	// NumberingLowerRoman numbers items i, ii, iii.
+	NumberingLowerRoman Numbering = "lower-roman"
+	// NumberingUpperRoman numbers items I, II, III.
+	NumberingUpperRoman Numbering = "upper-roman"
+	// NumberingLowerGreek numbers items α, β, γ.
+	NumberingLowerGreek Numbering = "lower-greek"
+)
+
+// numberingAttribute holds the numbering of an ordered list.
+const numberingAttribute = "glamour-numbering"
+
+// SetNumbering sets the numbering of the items of an ordered list.
+func SetNumbering(list *gast.List, n Numbering) {
+	list.SetAttributeString(numberingAttribute, n)
+}
+
+// NumberingOf returns the numbering of the items of an ordered list.
+func NumberingOf(list gast.Node) Numbering {
+	if v, ok := list.AttributeString(numberingAttribute); ok {
+		if n, ok := v.(Numbering); ok {
+			return n
+		}
+	}
+	return NumberingDecimal
+}

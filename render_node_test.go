@@ -7,8 +7,8 @@ import (
 	"github.com/yuin/goldmark/ast"
 	"github.com/yuin/goldmark/text"
 
-	gast "charm.land/glamour/v2/ast"
 	"charm.land/glamour/v2/ansi"
+	gast "charm.land/glamour/v2/ast"
 	"charm.land/glamour/v2/styles"
 )
 
@@ -86,12 +86,27 @@ func testDocument() (ast.Node, []byte) {
 			block(gast.NewBlockTitle(), b.text("A sidebar")),
 			b.paragraph("Content aside from the main flow of the document."),
 		),
+		romanList(b),
 		block(gast.NewExample(),
 			block(gast.NewBlockTitle(), b.text("Example 1. An example")),
 			b.paragraph("An example, set apart from the text around it."),
 		),
 	)
 	return doc, b.source
+}
+
+// romanList returns an ordered list numbered with roman numerals, from 3.
+func romanList(b *docBuilder) ast.Node {
+	list := ast.NewList('.')
+	list.Start = 3
+	list.IsTight = true
+	gast.SetNumbering(list, gast.NumberingLowerRoman)
+	for _, s := range []string{"Third", "Fourth"} {
+		item := ast.NewListItem(2)
+		item.AppendChild(item, block(ast.NewTextBlock(), b.text(s)))
+		list.AppendChild(list, item)
+	}
+	return list
 }
 
 func TestRenderNode(t *testing.T) {
