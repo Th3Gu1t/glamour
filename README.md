@@ -98,7 +98,8 @@ Besides goldmark's own nodes, the tree may hold those of the
 [`ast`](https://pkg.go.dev/charm.land/glamour/v2/ast) package, which Markdown has
 no syntax for: block titles, sidebars, examples, quote attributions,
 highlighted text, superscripts, subscripts and keys to press. A blockquote can
-be turned into an alert with `ansi.SetAlertKind`.
+be turned into an alert with `ansi.SetAlertKind`, and the items of an ordered
+list can be numbered with letters or roman numerals with `ast.SetNumbering`.
 
 [goldmark]: https://github.com/yuin/goldmark
 

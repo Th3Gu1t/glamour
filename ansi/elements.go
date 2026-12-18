@@ -11,6 +11,8 @@ import (
 	east "github.com/yuin/goldmark-emoji/ast"
 	"github.com/yuin/goldmark/ast"
 	astext "github.com/yuin/goldmark/extension/ast"
+
+	gast "charm.land/glamour/v2/ast"
 )
 
 // ElementRenderer is called when entering a markdown node.
@@ -185,6 +187,7 @@ func (tr *ANSIRenderer) NewElement(node ast.Node, source []byte) Element {
 			Renderer: &ItemElement{
 				IsOrdered:   node.Parent().(*ast.List).IsOrdered(),
 				Enumeration: e,
+				Numbering:   gast.NumberingOf(node.Parent()),
 			},
 		}
 
