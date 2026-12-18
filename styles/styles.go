@@ -22,6 +22,7 @@ const (
 	defaultImageFormat        = "Image: {{.text}} →"
 	defaultHorizontalRule     = "\n--------\n"
 	defaultArrowBlockPrefix   = "\n🠶 "
+	defaultFootnoteFormat     = "[{{.text}}]"
 )
 
 // Default styles.
@@ -243,6 +244,14 @@ var (
 			Color: stringPtr("35"),
 			Bold:  boolPtr(true),
 		},
+		FootnoteLink: ansi.StylePrimitive{
+			Color:  stringPtr("35"),
+			Format: defaultFootnoteFormat,
+		},
+		Footnote: ansi.StylePrimitive{
+			Color:  stringPtr("35"),
+			Format: defaultFootnoteFormat,
+		},
 		Image: ansi.StylePrimitive{
 			Color:     stringPtr("212"),
 			Underline: boolPtr(true),
@@ -459,6 +468,14 @@ var (
 			Color: stringPtr("29"),
 			Bold:  boolPtr(true),
 		},
+		FootnoteLink: ansi.StylePrimitive{
+			Color:  stringPtr("29"),
+			Format: defaultFootnoteFormat,
+		},
+		Footnote: ansi.StylePrimitive{
+			Color:  stringPtr("29"),
+			Format: defaultFootnoteFormat,
+		},
 		Image: ansi.StylePrimitive{
 			Color:     stringPtr("205"),
 			Underline: boolPtr(true),
@@ -665,6 +682,12 @@ var (
 		},
 		LinkText: ansi.StylePrimitive{
 			Bold: boolPtr(true),
+		},
+		FootnoteLink: ansi.StylePrimitive{
+			Format: defaultFootnoteFormat,
+		},
+		Footnote: ansi.StylePrimitive{
+			Format: defaultFootnoteFormat,
 		},
 		Image: ansi.StylePrimitive{
 			Underline: boolPtr(true),

@@ -173,6 +173,14 @@ type StyleConfig struct {
 	DefinitionTerm        StylePrimitive `json:"definition_term,omitempty"`
 	DefinitionDescription StylePrimitive `json:"definition_description,omitempty"`
 
+	// FootnoteLink styles the number of a footnote where it is referenced,
+	// Footnotes the list of footnotes at the end of the document, and
+	// Footnote the number before each of them. Both numbers are printed as
+	// "[1]" unless their style gives a format, a prefix or a suffix.
+	FootnoteLink StylePrimitive `json:"footnote_link,omitempty"`
+	Footnotes    StyleBlock     `json:"footnotes,omitempty"`
+	Footnote     StylePrimitive `json:"footnote,omitempty"`
+
 	HTMLBlock StyleBlock `json:"html_block,omitempty"`
 	HTMLSpan  StyleBlock `json:"html_span,omitempty"`
 }

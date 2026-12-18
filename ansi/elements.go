@@ -74,6 +74,14 @@ func (tr *ANSIRenderer) NewElement(node ast.Node, source []byte) Element {
 			if kind == ast.KindListItem {
 				return Element{}
 			}
+			if kind == astext.KindFootnote {
+				// The paragraphs of a footnote are reflowed together, each
+				// starting on a new line.
+				if node.PreviousSibling() != nil {
+					return Element{Entering: hardLineBreak}
+				}
+				return Element{}
+			}
 		}
 		return Element{
 			Renderer: &ParagraphElement{
@@ -487,6 +495,30 @@ func (tr *ANSIRenderer) NewElement(node ast.Node, source []byte) Element {
 				Style: ctx.options.Styles.DefinitionDescription,
 			},
 		}
+
+	// Footnotes
+	case astext.KindFootnoteLink:
+		return newFootnoteLinkElement(ctx, node.(*astext.FootnoteLink))
+
+	case astext.KindFootnoteList:
+		e := &BlockElement{
+			Block:   &bytes.Buffer{},
+			Style:   cascadeStyle(ctx.blockStack.Current().Style, ctx.options.Styles.Footnotes, false),
+			Margin:  true,
+			Newline: true,
+		}
+		return Element{
+			Entering: "\n",
+			Renderer: e,
+			Finisher: e,
+		}
+
+	case astext.KindFootnote:
+		return newFootnoteElement(node.(*astext.Footnote))
+
+	case astext.KindFootnoteBacklink:
+		// The footnote's number already leads back to its reference.
+		return Element{}
 
 	// Handled by parents
 	case astext.KindTaskCheckBox:

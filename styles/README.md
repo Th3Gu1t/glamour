@@ -615,5 +615,58 @@ Style:
 }
 ```
 
+---
+
+### footnote_link
+
+The `footnote_link` element represents a reference to a footnote, the
+footnote's number. Footnotes are rendered when the renderer is created with
+`glamour.WithFootnotes()`. The number is printed as `[1]` unless the style
+gives a `format`, a `prefix` or a `suffix`.
+
+#### Example
+
+Markdown:
+
+```markdown
+Here is a footnote reference.[^1]
+
+[^1]: Here is the footnote.
+```
+
+Style:
+
+```json
+"footnote_link": {
+    "color": "35",
+    "format": "[{{.text}}]"
+}
+```
+
+---
+
+### footnotes
+
+The `footnotes` block element holds the footnotes, at the end of the document.
+
+---
+
+### footnote
+
+The `footnote` element represents the number before each footnote in the
+`footnotes` block. Like `footnote_link`, it is printed as `[1]` unless the style
+gives a `format`, a `prefix` or a `suffix`.
+
+#### Example
+
+Style:
+
+```json
+"footnote": {
+    "color": "35",
+    "format": "[{{.text}}]"
+}
+```
+
 ## html_block
 ## html_span

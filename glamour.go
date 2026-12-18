@@ -249,6 +249,23 @@ func WithAlerts() TermRendererOption {
 	}
 }
 
+// WithFootnotes enables footnotes:
+//
+//	Here is a footnote reference.[^1]
+//
+//	[^1]: Here is the footnote.
+//
+// References are rendered as the footnote's number, and the footnotes are
+// listed at the end of the document. Footnotes are off by default, and their
+// appearance is controlled by the "footnote_link", "footnotes" and "footnote"
+// style sections.
+func WithFootnotes() TermRendererOption {
+	return func(tr *TermRenderer) error {
+		extension.Footnote.Extend(tr.md)
+		return nil
+	}
+}
+
 // WithChromaFormatter sets a TermRenderer's chroma formatter used for code blocks.
 func WithChromaFormatter(formatter string) TermRendererOption {
 	return func(tr *TermRenderer) error {

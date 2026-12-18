@@ -152,6 +152,13 @@
   "definition_description": {
     "block_prefix": "\n🠶 "
   },
+  "footnote_link": {
+    "format": "[{{.text}}]"
+  },
+  "footnotes": {},
+  "footnote": {
+    "format": "[{{.text}}]"
+  },
   "html_block": {},
   "html_span": {}
 }

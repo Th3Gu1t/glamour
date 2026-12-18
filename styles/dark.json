@@ -253,6 +253,15 @@
   "definition_description": {
     "block_prefix": "\n🠶 "
   },
+  "footnote_link": {
+    "color": "35",
+    "format": "[{{.text}}]"
+  },
+  "footnotes": {},
+  "footnote": {
+    "color": "35",
+    "format": "[{{.text}}]"
+  },
   "html_block": {},
   "html_span": {}
 }
