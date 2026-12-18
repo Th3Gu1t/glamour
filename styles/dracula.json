@@ -259,6 +259,43 @@
     "color": "#ff79c6",
     "format": "[{{.text}}]"
   },
+  "block_title": {
+    "bold": true
+  },
+  "sidebar": {
+    "indent": 1,
+    "indent_token": "┃ ",
+    "indent_token_style": {
+      "color": "#6272a4"
+    }
+  },
+  "example": {
+    "indent": 1,
+    "indent_token": "│ ",
+    "indent_token_style": {
+      "color": "#bd93f9"
+    }
+  },
+  "attribution": {
+    "prefix": "— ",
+    "color": "#6272a4"
+  },
+  "highlight": {
+    "color": "#282a36",
+    "background_color": "#f1fa8c"
+  },
+  "superscript": {
+    "format": "^{{.text}}"
+  },
+  "subscript": {
+    "format": "_{{.text}}"
+  },
+  "kbd": {
+    "prefix": " ",
+    "suffix": " ",
+    "color": "#f8f8f2",
+    "background_color": "#44475a"
+  },
   "html_block": {},
   "html_span": {}
 }

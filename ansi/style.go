@@ -181,6 +181,18 @@ type StyleConfig struct {
 	Footnotes    StyleBlock     `json:"footnotes,omitempty"`
 	Footnote     StylePrimitive `json:"footnote,omitempty"`
 
+	// The following elements are those of package
+	// [charm.land/glamour/v2/ast], for documents parsed by other means than
+	// goldmark's.
+	BlockTitle  StyleBlock     `json:"block_title,omitempty"`
+	Sidebar     StyleBlock     `json:"sidebar,omitempty"`
+	Example     StyleBlock     `json:"example,omitempty"`
+	Attribution StyleBlock     `json:"attribution,omitempty"`
+	Highlight   StylePrimitive `json:"highlight,omitempty"`
+	Superscript StylePrimitive `json:"superscript,omitempty"`
+	Subscript   StylePrimitive `json:"subscript,omitempty"`
+	Keyboard    StylePrimitive `json:"kbd,omitempty"`
+
 	HTMLBlock StyleBlock `json:"html_block,omitempty"`
 	HTMLSpan  StyleBlock `json:"html_span,omitempty"`
 }

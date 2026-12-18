@@ -225,6 +225,29 @@ var DraculaStyleConfig = ansi.StyleConfig{
 		Warning:   alertStyle("⚠ ", "#f1fa8c"),
 		Caution:   alertStyle("✖ ", "#ff5555"),
 	},
+	BlockTitle: ansi.StyleBlock{
+		StylePrimitive: ansi.StylePrimitive{Bold: boolPtr(true)},
+	},
+	Sidebar: asideStyle("┃ ", "#6272a4"),
+	Example: asideStyle("│ ", "#bd93f9"),
+	Attribution: ansi.StyleBlock{
+		StylePrimitive: ansi.StylePrimitive{
+			Prefix: "— ",
+			Color:  stringPtr("#6272a4"),
+		},
+	},
+	Highlight: ansi.StylePrimitive{
+		Color:           stringPtr("#282a36"),
+		BackgroundColor: stringPtr("#f1fa8c"),
+	},
+	Superscript: ansi.StylePrimitive{Format: defaultSuperscriptFormat},
+	Subscript:   ansi.StylePrimitive{Format: defaultSubscriptFormat},
+	Keyboard: ansi.StylePrimitive{
+		Prefix:          " ",
+		Suffix:          " ",
+		Color:           stringPtr("#f8f8f2"),
+		BackgroundColor: stringPtr("#44475a"),
+	},
 	DefinitionDescription: ansi.StylePrimitive{
 		BlockPrefix: defaultArrowBlockPrefix,
 	},

@@ -41,6 +41,10 @@ type Element struct {
 func (tr *ANSIRenderer) NewElement(node ast.Node, source []byte) Element {
 	ctx := tr.context
 
+	if e, ok := tr.newDocumentElement(node, source); ok {
+		return e
+	}
+
 	switch node.Kind() {
 	// Document
 	case ast.KindDocument:
@@ -85,7 +89,7 @@ func (tr *ANSIRenderer) NewElement(node ast.Node, source []byte) Element {
 		}
 		return Element{
 			Renderer: &ParagraphElement{
-				First: node.PreviousSibling() == nil,
+				First: isFirstBlock(node),
 			},
 			Finisher: &ParagraphElement{},
 		}

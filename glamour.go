@@ -12,6 +12,7 @@ import (
 
 	"github.com/yuin/goldmark"
 	emoji "github.com/yuin/goldmark-emoji"
+	"github.com/yuin/goldmark/ast"
 	"github.com/yuin/goldmark/extension"
 	"github.com/yuin/goldmark/parser"
 	"github.com/yuin/goldmark/renderer"
@@ -409,6 +410,22 @@ func (tr *TermRenderer) RenderBytes(in []byte) ([]byte, error) {
 	buf.Grow(len(in) * 3)
 	err := tr.md.Convert(in, &buf)
 	return buf.Bytes(), err
+}
+
+// RenderNode renders a document that was parsed by other means than glamour's
+// own Markdown parser, such as a parser for another markup language. node is
+// the root of the document, usually an [ast.Document], and source is the
+// text its nodes' segments refer to.
+//
+// Besides goldmark's nodes, the document may hold those of package
+// [charm.land/glamour/v2/ast], which Markdown has no syntax for.
+func (tr *TermRenderer) RenderNode(node ast.Node, source []byte) (string, error) {
+	var buf bytes.Buffer
+	buf.Grow(len(source) * 3)
+	if err := tr.md.Renderer().Render(&buf, source, node); err != nil {
+		return "", fmt.Errorf("glamour: error rendering document: %w", err)
+	}
+	return buf.String(), nil
 }
 
 // GraphicsCommands returns the out-of-band graphics protocol sequences

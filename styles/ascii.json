@@ -117,6 +117,28 @@
   "footnote_link": {},
   "footnotes": {},
   "footnote": {},
+  "block_title": {},
+  "sidebar": {
+    "indent": 1,
+    "indent_token": ": "
+  },
+  "example": {
+    "indent": 1,
+    "indent_token": "| "
+  },
+  "attribution": {
+    "prefix": "-- "
+  },
+  "highlight": {},
+  "superscript": {
+    "format": "^{{.text}}"
+  },
+  "subscript": {
+    "format": "_{{.text}}"
+  },
+  "kbd": {
+    "format": "[{{.text}}]"
+  },
   "html_block": {},
   "html_span": {}
 }
