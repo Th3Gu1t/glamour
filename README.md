@@ -83,6 +83,25 @@ of a style to change how they look.
 
 [alerts]: https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#alerts
 
+### Documents Parsed Elsewhere
+
+`RenderNode` renders a document that was parsed by other means than glamour's
+Markdown parser, such as a parser for another markup language. The document is
+a [goldmark] syntax tree, and the source its text segments refer to:
+
+```go
+r, _ := glamour.NewTermRenderer()
+out, err := r.RenderNode(doc, source)
+```
+
+Besides goldmark's own nodes, the tree may hold those of the
+[`ast`](https://pkg.go.dev/charm.land/glamour/v2/ast) package, which Markdown has
+no syntax for: block titles, sidebars, examples, quote attributions,
+highlighted text, superscripts, subscripts and keys to press. A blockquote can
+be turned into an alert with `ansi.SetAlertKind`.
+
+[goldmark]: https://github.com/yuin/goldmark
+
 ### Color Downsampling
 
 Since the renderer is designed to be "pure" and always produce the same output

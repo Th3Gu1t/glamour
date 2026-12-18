@@ -22,6 +22,8 @@ const (
 	defaultImageFormat        = "Image: {{.text}} →"
 	defaultHorizontalRule     = "\n--------\n"
 	defaultArrowBlockPrefix   = "\n🠶 "
+	defaultSuperscriptFormat  = "^{{.text}}"
+	defaultSubscriptFormat    = "_{{.text}}"
 )
 
 // Default styles.
@@ -145,6 +147,15 @@ var (
 			Warning:   plainAlertStyle(),
 			Caution:   plainAlertStyle(),
 		},
+		BlockTitle: ansi.StyleBlock{},
+		Sidebar:    asideStyle(": ", ""),
+		Example:    asideStyle("| ", ""),
+		Attribution: ansi.StyleBlock{
+			StylePrimitive: ansi.StylePrimitive{Prefix: "-- "},
+		},
+		Superscript: ansi.StylePrimitive{Format: defaultSuperscriptFormat},
+		Subscript:   ansi.StylePrimitive{Format: defaultSubscriptFormat},
+		Keyboard:    ansi.StylePrimitive{Format: "[{{.text}}]"},
 		DefinitionDescription: ansi.StylePrimitive{
 			BlockPrefix: "\n* ",
 		},
@@ -362,6 +373,29 @@ var (
 			Warning:   alertStyle("⚠ ", "214"),
 			Caution:   alertStyle("✖ ", "196"),
 		},
+		BlockTitle: ansi.StyleBlock{
+			StylePrimitive: ansi.StylePrimitive{Bold: boolPtr(true)},
+		},
+		Sidebar: asideStyle("┃ ", "244"),
+		Example: asideStyle("│ ", "39"),
+		Attribution: ansi.StyleBlock{
+			StylePrimitive: ansi.StylePrimitive{
+				Prefix: "— ",
+				Color:  stringPtr("244"),
+			},
+		},
+		Highlight: ansi.StylePrimitive{
+			Color:           stringPtr("16"),
+			BackgroundColor: stringPtr("220"),
+		},
+		Superscript: ansi.StylePrimitive{Format: defaultSuperscriptFormat},
+		Subscript:   ansi.StylePrimitive{Format: defaultSubscriptFormat},
+		Keyboard: ansi.StylePrimitive{
+			Prefix:          " ",
+			Suffix:          " ",
+			Color:           stringPtr("252"),
+			BackgroundColor: stringPtr("238"),
+		},
 		DefinitionDescription: ansi.StylePrimitive{
 			BlockPrefix: defaultArrowBlockPrefix,
 		},
@@ -578,6 +612,29 @@ var (
 			Warning:   alertStyle("⚠ ", "130"),
 			Caution:   alertStyle("✖ ", "160"),
 		},
+		BlockTitle: ansi.StyleBlock{
+			StylePrimitive: ansi.StylePrimitive{Bold: boolPtr(true)},
+		},
+		Sidebar: asideStyle("┃ ", "242"),
+		Example: asideStyle("│ ", "27"),
+		Attribution: ansi.StyleBlock{
+			StylePrimitive: ansi.StylePrimitive{
+				Prefix: "— ",
+				Color:  stringPtr("242"),
+			},
+		},
+		Highlight: ansi.StylePrimitive{
+			Color:           stringPtr("16"),
+			BackgroundColor: stringPtr("228"),
+		},
+		Superscript: ansi.StylePrimitive{Format: defaultSuperscriptFormat},
+		Subscript:   ansi.StylePrimitive{Format: defaultSubscriptFormat},
+		Keyboard: ansi.StylePrimitive{
+			Prefix:          " ",
+			Suffix:          " ",
+			Color:           stringPtr("236"),
+			BackgroundColor: stringPtr("254"),
+		},
 		DefinitionDescription: ansi.StylePrimitive{
 			BlockPrefix: defaultArrowBlockPrefix,
 		},
@@ -690,6 +747,29 @@ var (
 		},
 		DefinitionList: ansi.StyleBlock{},
 		DefinitionTerm: ansi.StylePrimitive{},
+		BlockTitle: ansi.StyleBlock{
+			StylePrimitive: ansi.StylePrimitive{Bold: boolPtr(true)},
+		},
+		Sidebar: asideStyle("┃ ", "244"),
+		Example: asideStyle("│ ", "212"),
+		Attribution: ansi.StyleBlock{
+			StylePrimitive: ansi.StylePrimitive{
+				Prefix: "— ",
+				Color:  stringPtr("244"),
+			},
+		},
+		Highlight: ansi.StylePrimitive{
+			Color:           stringPtr("16"),
+			BackgroundColor: stringPtr("218"),
+		},
+		Superscript: ansi.StylePrimitive{Format: defaultSuperscriptFormat},
+		Subscript:   ansi.StylePrimitive{Format: defaultSubscriptFormat},
+		Keyboard: ansi.StylePrimitive{
+			Prefix:          " ",
+			Suffix:          " ",
+			Color:           stringPtr("252"),
+			BackgroundColor: stringPtr("238"),
+		},
 		DefinitionDescription: ansi.StylePrimitive{
 			BlockPrefix: defaultArrowBlockPrefix,
 		},
@@ -738,6 +818,19 @@ func alertStyle(icon, color string) ansi.StyleAlert {
 			Bold:   boolPtr(true),
 		},
 	}
+}
+
+// asideStyle returns the style of a sidebar or an example: indented like a
+// blockquote, with the given indent token in the given color, if any.
+func asideStyle(token, color string) ansi.StyleBlock {
+	s := ansi.StyleBlock{
+		Indent:      uintPtr(1),
+		IndentToken: stringPtr(token),
+	}
+	if color != "" {
+		s.IndentTokenStyle = &ansi.StylePrimitive{Color: stringPtr(color)}
+	}
+	return s
 }
 
 // plainAlertStyle returns the style of a GitHub alert using ASCII characters

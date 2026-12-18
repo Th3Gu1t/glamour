@@ -64,6 +64,13 @@ func AlertKindFromNode(node ast.Node) (AlertKind, bool) {
 	return kind, ok
 }
 
+// SetAlertKind marks the blockquote node as an alert of the given kind. It is
+// meant for documents parsed by other means than goldmark's, whose
+// blockquotes have no alert marker.
+func SetAlertKind(node *ast.Blockquote, kind AlertKind) {
+	node.SetAttributeString(alertAttribute, kind)
+}
+
 // An AlertTransformer is a [parser.ParagraphTransformer] that detects GitHub
 // alerts: blockquotes whose first line is a marker such as [!NOTE].
 //

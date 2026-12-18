@@ -10,6 +10,8 @@ import (
 	astext "github.com/yuin/goldmark/extension/ast"
 	"github.com/yuin/goldmark/renderer"
 	"github.com/yuin/goldmark/util"
+
+	gast "charm.land/glamour/v2/ast"
 )
 
 // HyperlinkMode controls how hyperlinks are rendered.
@@ -161,6 +163,16 @@ func (r *ANSIRenderer) RegisterFuncs(reg renderer.NodeRendererFuncRegisterer) {
 
 	// emoji
 	reg.Register(east.KindEmoji, r.renderNode)
+
+	// nodes of documents parsed by other means than goldmark's
+	reg.Register(gast.KindBlockTitle, r.renderNode)
+	reg.Register(gast.KindSidebar, r.renderNode)
+	reg.Register(gast.KindExample, r.renderNode)
+	reg.Register(gast.KindAttribution, r.renderNode)
+	reg.Register(gast.KindHighlight, r.renderNode)
+	reg.Register(gast.KindSuperscript, r.renderNode)
+	reg.Register(gast.KindSubscript, r.renderNode)
+	reg.Register(gast.KindKeyboard, r.renderNode)
 }
 
 func (r *ANSIRenderer) renderNode(w util.BufWriter, source []byte, node ast.Node, entering bool) (ast.WalkStatus, error) {
@@ -179,7 +191,12 @@ func (r *ANSIRenderer) renderNode(w util.BufWriter, source []byte, node ast.Node
 			writeTo = io.Writer(bs.Current().Block)
 		}
 
-		_, _ = io.WriteString(writeTo, e.Entering)
+		entering := e.Entering
+		if prev := node.PreviousSibling(); prev != nil && prev.Kind() == gast.KindBlockTitle && entering == "\n" {
+			// A block follows its title right away.
+			entering = ""
+		}
+		_, _ = io.WriteString(writeTo, entering)
 		if e.Renderer != nil {
 			err := e.Renderer.Render(writeTo, r.context)
 			if err != nil {
@@ -222,7 +239,8 @@ func isChild(node ast.Node) bool {
 	for n := node.Parent(); n != nil; n = n.Parent() {
 		// These types are already rendered by their parent
 		switch n.Kind() {
-		case ast.KindCodeSpan, ast.KindAutoLink, ast.KindLink, ast.KindImage, ast.KindEmphasis, astext.KindStrikethrough, astext.KindTableCell:
+		case ast.KindCodeSpan, ast.KindAutoLink, ast.KindLink, ast.KindImage, ast.KindEmphasis, astext.KindStrikethrough, astext.KindTableCell,
+			gast.KindHighlight, gast.KindSuperscript, gast.KindSubscript, gast.KindKeyboard:
 			return true
 		}
 	}

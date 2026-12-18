@@ -1,0 +1,21 @@
+
+  Inline nodes: highlighted, E = mc², H₂O, xʸ⁺ᶻ? x^ABC,   
+  and [Ctrl]+[C].                                         
+                                                          
+  A titled code block                                     
+    fmt.Println("Hello")                                  
+                                                          
+  | Warning                                               
+  | Glamour renders alerts of documents parsed elsewhere. 
+                                                          
+  | The fog comes                                         
+  | on little cat feet.                                   
+  |                                                       
+  | -- Carl Sandburg, Fog                                 
+                                                          
+  : A sidebar                                             
+  : Content aside from the main flow of the document.     
+                                                          
+  | Example 1. An example                                 
+  | An example, set apart from the text around it.        
+

@@ -210,6 +210,29 @@ var TokyoNightStyleConfig = ansi.StyleConfig{
 		Warning:   alertStyle("⚠ ", "#e0af68"),
 		Caution:   alertStyle("✖ ", "#f7768e"),
 	},
+	BlockTitle: ansi.StyleBlock{
+		StylePrimitive: ansi.StylePrimitive{Bold: boolPtr(true)},
+	},
+	Sidebar: asideStyle("┃ ", "#565f89"),
+	Example: asideStyle("│ ", "#7aa2f7"),
+	Attribution: ansi.StyleBlock{
+		StylePrimitive: ansi.StylePrimitive{
+			Prefix: "— ",
+			Color:  stringPtr("#565f89"),
+		},
+	},
+	Highlight: ansi.StylePrimitive{
+		Color:           stringPtr("#1a1b26"),
+		BackgroundColor: stringPtr("#e0af68"),
+	},
+	Superscript: ansi.StylePrimitive{Format: defaultSuperscriptFormat},
+	Subscript:   ansi.StylePrimitive{Format: defaultSubscriptFormat},
+	Keyboard: ansi.StylePrimitive{
+		Prefix:          " ",
+		Suffix:          " ",
+		Color:           stringPtr("#a9b1d6"),
+		BackgroundColor: stringPtr("#414868"),
+	},
 	DefinitionDescription: ansi.StylePrimitive{
 		BlockPrefix: defaultArrowBlockPrefix,
 	},

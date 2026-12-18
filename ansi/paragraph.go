@@ -12,12 +12,18 @@ import (
 // A ParagraphElement is used to render individual paragraphs.
 type ParagraphElement struct {
 	First bool
+
+	// Style is the style of the paragraph. Nil means the paragraph style.
+	Style *StyleBlock
 }
 
 // Render renders a ParagraphElement.
 func (e *ParagraphElement) Render(w io.Writer, ctx RenderContext) error {
 	bs := ctx.blockStack
 	rules := ctx.options.Styles.Paragraph
+	if e.Style != nil {
+		rules = *e.Style
+	}
 
 	if !e.First {
 		_, _ = io.WriteString(w, "\n")

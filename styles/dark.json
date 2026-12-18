@@ -253,6 +253,43 @@
   "definition_description": {
     "block_prefix": "\n🠶 "
   },
+  "block_title": {
+    "bold": true
+  },
+  "sidebar": {
+    "indent": 1,
+    "indent_token": "┃ ",
+    "indent_token_style": {
+      "color": "244"
+    }
+  },
+  "example": {
+    "indent": 1,
+    "indent_token": "│ ",
+    "indent_token_style": {
+      "color": "39"
+    }
+  },
+  "attribution": {
+    "prefix": "— ",
+    "color": "244"
+  },
+  "highlight": {
+    "color": "16",
+    "background_color": "220"
+  },
+  "superscript": {
+    "format": "^{{.text}}"
+  },
+  "subscript": {
+    "format": "_{{.text}}"
+  },
+  "kbd": {
+    "prefix": " ",
+    "suffix": " ",
+    "color": "252",
+    "background_color": "238"
+  },
   "html_block": {},
   "html_span": {}
 }

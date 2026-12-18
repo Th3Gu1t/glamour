@@ -615,5 +615,107 @@ Style:
 }
 ```
 
+---
+
+## Elements of Documents Parsed Elsewhere
+
+Markdown has no syntax for the following elements. They are rendered for
+documents parsed by other means, with `TermRenderer.RenderNode`, from the nodes
+of the `ast` package.
+
+### block_title
+
+The `block_title` block element is the title of the block that follows it, such
+as a table, a code block, an image or an example.
+
+```json
+"block_title": {
+    "bold": true
+}
+```
+
+### sidebar
+
+The `sidebar` block element holds content aside from the main flow of the
+document. Like `block_quote`, it is usually indented with an `indent_token`,
+which `indent_token_style` can color.
+
+```json
+"sidebar": {
+    "indent": 1,
+    "indent_token": "┃ ",
+    "indent_token_style": {
+        "color": "244"
+    }
+}
+```
+
+### example
+
+The `example` block element holds an example, set apart from the text around
+it.
+
+```json
+"example": {
+    "indent": 1,
+    "indent_token": "│ ",
+    "indent_token_style": {
+        "color": "39"
+    }
+}
+```
+
+### attribution
+
+The `attribution` block element names the author and the source of a quote, at
+the end of a `block_quote`.
+
+```json
+"attribution": {
+    "prefix": "— ",
+    "color": "244"
+}
+```
+
+### highlight
+
+The `highlight` element represents text marked for reference.
+
+```json
+"highlight": {
+    "color": "16",
+    "background_color": "220"
+}
+```
+
+### superscript and subscript
+
+The `superscript` and `subscript` elements represent text set above and below
+the baseline. Text that has a Unicode superscript or subscript form, such as
+`2` or `n+1`, is printed in that form; `format` is only applied to other text.
+
+```json
+"superscript": {
+    "format": "^{{.text}}"
+},
+"subscript": {
+    "format": "_{{.text}}"
+}
+```
+
+### kbd
+
+The `kbd` element represents a key to press. The keys of a combination are each
+printed in this style, joined with `+`.
+
+```json
+"kbd": {
+    "prefix": " ",
+    "suffix": " ",
+    "color": "252",
+    "background_color": "238"
+}
+```
+
 ## html_block
 ## html_span
