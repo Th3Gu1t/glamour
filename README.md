@@ -91,6 +91,9 @@ no syntax for: block titles, sidebars, examples, quote attributions,
 highlighted text, superscripts, subscripts and keys to press. A blockquote can
 be turned into an alert with `ansi.SetAlertKind`, and the items of an ordered
 list can be numbered with letters or roman numerals with `ast.SetNumbering`.
+Table cells can span several rows and columns with `ast.SetCellSpan`, and be
+aligned on their own with `ast.SetCellAlignment`, and
+`ast.SetTableBorders` draws borders around a table and between its cells.
 
 [goldmark]: https://github.com/yuin/goldmark
 

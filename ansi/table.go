@@ -8,6 +8,8 @@ import (
 	"charm.land/lipgloss/v2"
 	"charm.land/lipgloss/v2/table"
 	astext "github.com/yuin/goldmark/extension/ast"
+
+	gast "charm.land/glamour/v2/ast"
 )
 
 // A TableElement is used to render tables.
@@ -20,6 +22,18 @@ type TableElement struct {
 
 	tableImages []tableLink
 	tableLinks  []tableLink
+
+	// rows counts the rows added to the table, and spans are those of its
+	// cells spanning several rows or columns.
+	rows  int
+	spans []cellSpan
+	// aligns are the alignments of cells aligned on their own.
+	aligns map[[2]int]astext.Alignment
+}
+
+// cellSpan is a cell spanning several rows or columns.
+type cellSpan struct {
+	row, col, rows, cols int
 }
 
 // A TableRowElement is used to render a single row in a table.
@@ -32,6 +46,12 @@ type TableHeadElement struct{}
 type TableCellElement struct {
 	Children []ElementRenderer
 	Head     bool
+	// Rows and Cols are the number of rows and columns the cell spans; 0
+	// stands for 1.
+	Rows, Cols int
+	// Alignment is the cell's own alignment, if it is aligned on its own
+	// rather than as its column.
+	Alignment *astext.Alignment
 }
 
 // Render renders a TableElement.
@@ -64,6 +84,9 @@ func (e *TableElement) Render(w io.Writer, ctx RenderContext) error {
 		wrap = *ctx.options.TableWrap
 	}
 	ctx.table.lipgloss = table.New().Width(width).Wrap(wrap)
+	ctx.table.rows = 0
+	ctx.table.spans = nil
+	ctx.table.aligns = nil
 
 	if err := e.collectLinksAndImages(ctx); err != nil {
 		return err
@@ -79,7 +102,7 @@ func (e *TableElement) setStyles(ctx RenderContext) {
 		ctx.table.lipgloss.BaseStyle(baseStyle)
 	}
 
-	ctx.table.lipgloss = ctx.table.lipgloss.StyleFunc(func(_, col int) lipgloss.Style {
+	ctx.table.lipgloss = ctx.table.lipgloss.StyleFunc(func(row, col int) lipgloss.Style {
 		st := lipgloss.NewStyle().Inline(false)
 		// Default Styles
 		st = st.Margin(0, 1)
@@ -88,7 +111,11 @@ func (e *TableElement) setStyles(ctx RenderContext) {
 		if m := ctx.options.Styles.Table.Margin; m != nil {
 			st = st.Padding(0, int(*m))
 		}
-		switch e.table.Alignments[col] {
+		align := e.table.Alignments[col]
+		if a, ok := ctx.table.aligns[[2]int{row, col}]; ok {
+			align = a
+		}
+		switch align {
 		case astext.AlignLeft:
 			st = st.Align(lipgloss.Left).PaddingRight(0)
 		case astext.AlignCenter:
@@ -106,21 +133,45 @@ func (e *TableElement) setStyles(ctx RenderContext) {
 func (e *TableElement) setBorders(ctx RenderContext) {
 	rules := ctx.options.Styles.Table
 	border := lipgloss.NormalBorder()
+	frame, grid, framed := gast.TableBorders(e.table)
 
 	if rules.RowSeparator != nil && rules.ColumnSeparator != nil {
+		center := *rules.ColumnSeparator
+		if rules.CenterSeparator != nil {
+			center = *rules.CenterSeparator
+		}
 		border = lipgloss.Border{
 			Top:    *rules.RowSeparator,
 			Bottom: *rules.RowSeparator,
 			Left:   *rules.ColumnSeparator,
 			Right:  *rules.ColumnSeparator,
-			Middle: *rules.CenterSeparator,
+			Middle: center,
+		}
+		if framed {
+			// The corners and the other junctions of a framed table.
+			border.TopLeft, border.TopRight = center, center
+			border.BottomLeft, border.BottomRight = center, center
+			border.MiddleLeft, border.MiddleRight = center, center
+			border.MiddleTop, border.MiddleBottom = center, center
 		}
 	}
 	ctx.table.lipgloss.Border(border)
-	ctx.table.lipgloss.BorderTop(false)
-	ctx.table.lipgloss.BorderLeft(false)
-	ctx.table.lipgloss.BorderRight(false)
-	ctx.table.lipgloss.BorderBottom(false)
+	if !framed {
+		// Like a Markdown table.
+		ctx.table.lipgloss.BorderTop(false)
+		ctx.table.lipgloss.BorderLeft(false)
+		ctx.table.lipgloss.BorderRight(false)
+		ctx.table.lipgloss.BorderBottom(false)
+		return
+	}
+	ends := frame == gast.FrameAll || frame == gast.FrameEnds
+	sides := frame == gast.FrameAll || frame == gast.FrameSides
+	ctx.table.lipgloss.BorderTop(ends)
+	ctx.table.lipgloss.BorderBottom(ends)
+	ctx.table.lipgloss.BorderLeft(sides)
+	ctx.table.lipgloss.BorderRight(sides)
+	ctx.table.lipgloss.BorderColumn(grid == gast.GridAll || grid == gast.GridCols)
+	ctx.table.lipgloss.BorderRow(grid == gast.GridAll || grid == gast.GridRows)
 }
 
 // Finish finishes rendering a TableElement.
@@ -135,6 +186,9 @@ func (e *TableElement) Finish(_ io.Writer, ctx RenderContext) error {
 
 	e.setStyles(ctx)
 	e.setBorders(ctx)
+	for _, s := range ctx.table.spans {
+		ctx.table.lipgloss.Span(s.row, s.col, s.rows, s.cols)
+	}
 
 	ow := ctx.blockStack.Current().Block
 	if _, err := ow.WriteString(ctx.table.lipgloss.String()); err != nil {
@@ -158,6 +212,7 @@ func (e *TableRowElement) Finish(_ io.Writer, ctx RenderContext) error {
 
 	ctx.table.lipgloss.Row(ctx.table.row...)
 	ctx.table.row = []string{}
+	ctx.table.rows++
 	return nil
 }
 
@@ -197,6 +252,23 @@ func (e *TableCellElement) Render(_ io.Writer, ctx RenderContext) error {
 	}
 
 	cell := resolveHardLineBreaks(b.String())
+	if e.Alignment != nil {
+		pos := [2]int{ctx.table.rows, len(ctx.table.row)}
+		if e.Head {
+			pos = [2]int{table.HeaderRow, len(ctx.table.header)}
+		}
+		if ctx.table.aligns == nil {
+			ctx.table.aligns = map[[2]int]astext.Alignment{}
+		}
+		ctx.table.aligns[pos] = *e.Alignment
+	}
+	if e.Rows > 1 || e.Cols > 1 {
+		span := cellSpan{row: ctx.table.rows, col: len(ctx.table.row), rows: max(e.Rows, 1), cols: max(e.Cols, 1)}
+		if e.Head {
+			span.row, span.col = table.HeaderRow, len(ctx.table.header)
+		}
+		ctx.table.spans = append(ctx.table.spans, span)
+	}
 	if e.Head {
 		ctx.table.header = append(ctx.table.header, cell)
 	} else {
