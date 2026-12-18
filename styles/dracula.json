@@ -183,6 +183,15 @@
   "definition_description": {
     "block_prefix": "\n🠶 "
   },
+  "footnote_link": {
+    "color": "#ff79c6",
+    "format": "[{{.text}}]"
+  },
+  "footnotes": {},
+  "footnote": {
+    "color": "#ff79c6",
+    "format": "[{{.text}}]"
+  },
   "html_block": {},
   "html_span": {}
 }

@@ -111,6 +111,52 @@ func TestWithPreservedNewLines(t *testing.T) {
 	golden.RequireEqual(t, []byte(b))
 }
 
+func TestWithFootnotes(t *testing.T) {
+	in, err := os.ReadFile("testdata/footnotes.in")
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	for _, style := range []string{styles.NoTTYStyle, styles.DarkStyle} {
+		t.Run(style, func(t *testing.T) {
+			r, err := NewTermRenderer(
+				WithStandardStyle(style),
+				WithWordWrap(60),
+				WithFootnotes(),
+			)
+			if err != nil {
+				t.Fatal(err)
+			}
+
+			b, err := r.Render(string(in))
+			if err != nil {
+				t.Fatal(err)
+			}
+
+			golden.RequireEqual(t, []byte(b))
+		})
+	}
+}
+
+func TestWithoutFootnotes(t *testing.T) {
+	r, err := NewTermRenderer(
+		WithStandardStyle(styles.NoTTYStyle),
+	)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	b, err := r.Render("A reference[^1].\n\n[^1]: Not a footnote.\n")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, s := range []string{"[^1]", "Not a footnote."} {
+		if !strings.Contains(b, s) {
+			t.Errorf("expected %q to be rendered as is, got:\n%s", s, b)
+		}
+	}
+}
+
 func TestStyles(t *testing.T) {
 	_, err := NewTermRenderer()
 	if err != nil {

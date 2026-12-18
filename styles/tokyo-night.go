@@ -95,6 +95,14 @@ var TokyoNightStyleConfig = ansi.StyleConfig{
 	LinkText: ansi.StylePrimitive{
 		Color: stringPtr("#2ac3de"),
 	},
+	FootnoteLink: ansi.StylePrimitive{
+		Color:  stringPtr("#2ac3de"),
+		Format: defaultFootnoteFormat,
+	},
+	Footnote: ansi.StylePrimitive{
+		Color:  stringPtr("#2ac3de"),
+		Format: defaultFootnoteFormat,
+	},
 	Image: ansi.StylePrimitive{
 		Color:     stringPtr("#7aa2f7"),
 		Underline: boolPtr(true),

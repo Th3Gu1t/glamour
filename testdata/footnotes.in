@@ -1,0 +1,8 @@
+Glamour renders footnotes[^note], even several times[^note], and long
+ones.[^long]
+
+[^note]: A short footnote.
+[^long]: A footnote that is long enough to be wrapped over more than one line,
+    with a second paragraph.
+
+    Here it is.

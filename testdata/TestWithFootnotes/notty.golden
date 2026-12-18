@@ -1,0 +1,9 @@
+
+  Glamour renders footnotes[1], even several times[1], and
+  long ones.[2]                                           
+                                                          
+  [1] A short footnote.                                   
+  [2] A footnote that is long enough to be wrapped over   
+      more than one line, with a second paragraph.        
+      Here it is.                                         
+

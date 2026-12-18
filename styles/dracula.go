@@ -98,6 +98,14 @@ var DraculaStyleConfig = ansi.StyleConfig{
 	LinkText: ansi.StylePrimitive{
 		Color: stringPtr("#ff79c6"),
 	},
+	FootnoteLink: ansi.StylePrimitive{
+		Color:  stringPtr("#ff79c6"),
+		Format: defaultFootnoteFormat,
+	},
+	Footnote: ansi.StylePrimitive{
+		Color:  stringPtr("#ff79c6"),
+		Format: defaultFootnoteFormat,
+	},
 	Image: ansi.StylePrimitive{
 		Color:     stringPtr("#8be9fd"),
 		Underline: boolPtr(true),
