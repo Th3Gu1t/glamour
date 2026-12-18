@@ -421,9 +421,15 @@ func (tr *ANSIRenderer) NewElement(node ast.Node, source []byte) Element {
 			nn = nn.NextSibling()
 		}
 
+		rows, cols := gast.CellSpan(n)
 		r := &TableCellElement{
 			Children: children,
 			Head:     node.Parent().Kind() == astext.KindTableHeader,
+			Rows:     rows,
+			Cols:     cols,
+		}
+		if align, ok := gast.CellAlignment(n); ok {
+			r.Alignment = &align
 		}
 		return Element{
 			Renderer: r,

@@ -8,6 +8,7 @@ package ast
 
 import (
 	gast "github.com/yuin/goldmark/ast"
+	extast "github.com/yuin/goldmark/extension/ast"
 )
 
 // KindBlockTitle is the kind of a [BlockTitle] node.
@@ -209,4 +210,104 @@ func NumberingOf(list gast.Node) Numbering {
 		}
 	}
 	return NumberingDecimal
+}
+
+// spanAttribute holds the rows and columns a table cell spans.
+const spanAttribute = "glamour-span"
+
+// cellSpan is the number of rows and columns a table cell spans.
+type cellSpan struct{ rows, cols int }
+
+// SetCellSpan makes a table cell span rows rows and cols columns, like
+// rowspan and colspan in HTML. The cells it covers stay in the table, empty:
+// they keep the table's rows and columns aligned, and are not rendered.
+func SetCellSpan(cell *extast.TableCell, rows, cols int) {
+	cell.SetAttributeString(spanAttribute, cellSpan{rows: max(rows, 1), cols: max(cols, 1)})
+}
+
+// CellSpan returns the number of rows and columns a table cell spans.
+func CellSpan(cell gast.Node) (rows, cols int) {
+	if v, ok := cell.AttributeString(spanAttribute); ok {
+		if s, ok := v.(cellSpan); ok {
+			return s.rows, s.cols
+		}
+	}
+	return 1, 1
+}
+
+// alignAttribute holds the alignment of a table cell aligned on its own.
+const alignAttribute = "glamour-align"
+
+// SetCellAlignment aligns a table cell on its own, rather than as its
+// column.
+func SetCellAlignment(cell *extast.TableCell, align extast.Alignment) {
+	cell.SetAttributeString(alignAttribute, align)
+}
+
+// CellAlignment returns the alignment of a table cell aligned on its own,
+// and false if it is aligned as its column.
+func CellAlignment(cell gast.Node) (extast.Alignment, bool) {
+	if v, ok := cell.AttributeString(alignAttribute); ok {
+		if a, ok := v.(extast.Alignment); ok {
+			return a, true
+		}
+	}
+	return extast.AlignNone, false
+}
+
+// Frame is the border around a table.
+type Frame string
+
+// The borders around a table.
+const (
+	// FrameAll draws a border on every side.
+	FrameAll Frame = "all"
+	// FrameEnds draws a border at the top and at the bottom.
+	FrameEnds Frame = "ends"
+	// FrameSides draws a border on the left and on the right.
+	FrameSides Frame = "sides"
+	// FrameNone draws no border around the table.
+	FrameNone Frame = "none"
+)
+
+// Grid is the border between the cells of a table.
+type Grid string
+
+// The borders between the cells of a table.
+const (
+	// GridAll draws a border between rows and between columns.
+	GridAll Grid = "all"
+	// GridRows draws a border between rows.
+	GridRows Grid = "rows"
+	// GridCols draws a border between columns.
+	GridCols Grid = "cols"
+	// GridNone draws no border between cells, but the one below the
+	// header.
+	GridNone Grid = "none"
+)
+
+// bordersAttribute holds the borders of a table.
+const bordersAttribute = "glamour-borders"
+
+type tableBorders struct {
+	frame Frame
+	grid  Grid
+}
+
+// SetTableBorders sets the borders of a table: around it, and between its
+// cells. Without them, a table is rendered like a Markdown table, with
+// borders between columns and below the header only.
+func SetTableBorders(table *extast.Table, frame Frame, grid Grid) {
+	table.SetAttributeString(bordersAttribute, tableBorders{frame: frame, grid: grid})
+}
+
+// TableBorders returns the borders of a table, and false if they are not
+// set.
+func TableBorders(table gast.Node) (Frame, Grid, bool) {
+	if v, ok := table.AttributeString(bordersAttribute); ok {
+		if b, ok := v.(tableBorders); ok {
+			return b.frame, b.grid, true
+		}
+	}
+	return "", "", false
 }
