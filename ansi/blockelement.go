@@ -34,7 +34,7 @@ func (e *BlockElement) Finish(w io.Writer, ctx RenderContext) error {
 
 	if e.Margin { //nolint: nestif
 		s := lipgloss.Wrap(
-			bs.Current().Block.String(),
+			resolveHardLineBreaks(bs.Current().Block.String()),
 			int(bs.Width(ctx)),
 			" ,.;-+|",
 		)
@@ -51,7 +51,7 @@ func (e *BlockElement) Finish(w io.Writer, ctx RenderContext) error {
 			}
 		}
 	} else {
-		_, err := bs.Parent().Block.Write(bs.Current().Block.Bytes())
+		_, err := io.WriteString(bs.Parent().Block, resolveHardLineBreaks(bs.Current().Block.String()))
 		if err != nil {
 			return fmt.Errorf("glamour: error writing to writer: %w", err)
 		}
